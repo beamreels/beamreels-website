@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beam Reels</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Short videos for restaurants, estate agents, barbers and gyms, anywhere in the world. Send us your photos, get reels back in 48 hours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a contact sheet. Phones run like film frames across the top, then sector "rate cards" priced like a menu board. */
+:root{
+  --paper:#F2F0EC; --ink:#16181D; --muted:#5D6270; --line:#D9D5CD; --card:#FFFFFF;
+  --signal:#E5402B; --signal-ink:#FFFFFF; --frame:#0F1115;
+  --display:"Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#121317; --ink:#F1EFEA; --muted:#A3A7B3; --line:#2A2D35; --card:#1A1C22; --signal:#FF5A43; --signal-ink:#140806; --frame:#07080A; color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#121317; --ink:#F1EFEA; --muted:#A3A7B3; --line:#2A2D35; --card:#1A1C22; --signal:#FF5A43; --signal-ink:#140806; --frame:#07080A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper); color:var(--ink); font:16px/1.6 var(--body); margin:0}
+.wrap{max-width:1120px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display); text-wrap:balance; margin:0; letter-spacing:-0.02em}
+.eyebrow{font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+header.top{display:flex; justify-content:space-between; align-items:center; padding-block:20px}
+.logo{font-family:var(--display); font-weight:800; font-size:20px; display:flex; gap:10px; align-items:center}
+.logo i{width:14px; height:22px; border:3px solid var(--signal); border-radius:4px; display:inline-block}
+.btn{display:inline-flex; align-items:center; gap:8px; background:var(--signal); color:var(--signal-ink); font-weight:600; padding:14px 22px; border-radius:999px; text-decoration:none; border:0; font-size:16px; cursor:pointer}
+.btn.ghost{background:transparent; color:var(--ink); border:1.5px solid var(--line)}
+.btn:focus-visible,.copy:focus-visible{outline:3px solid var(--ink); outline-offset:3px}
+.hero{padding-block:32px 24px; display:grid; gap:28px}
+.hero h1{font-size:clamp(40px, 7vw, 84px); line-height:.98; font-weight:800; max-width:15ch}
+.hero h1 em{font-style:normal; color:var(--signal)}
+.hero p{font-size:clamp(17px, 2vw, 20px); color:var(--muted); max-width:56ch; margin:0}
+.hero .ctas{display:flex; gap:12px; flex-wrap:wrap}
+.strip{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px; padding-block:24px 8px}
+.phone{background:var(--frame); border-radius:28px; padding:8px; position:relative; box-shadow:0 18px 40px -22px rgba(0,0,0,.55)}
+.phone video{display:block; width:100%; aspect-ratio:9/16; border-radius:21px; object-fit:cover; background:#000}
+.phone figcaption{position:absolute; left:16px; bottom:16px; right:16px; display:flex; justify-content:space-between; align-items:center; gap:8px; color:#fff; font-size:12px; font-weight:600; pointer-events:none}
+.tag{background:rgba(0,0,0,.55); padding:4px 10px; border-radius:999px; backdrop-filter:blur(4px)}
+.sound{pointer-events:auto; background:rgba(0,0,0,.55); color:#fff; border:0; border-radius:999px; padding:4px 10px; font:600 12px var(--body); cursor:pointer}
+.note{font-size:13px; color:var(--muted)}
+section{padding-block:56px; border-top:1px solid var(--line)}
+section h2{font-size:clamp(30px, 4.4vw, 48px); line-height:1.05; font-weight:800; max-width:20ch}
+.steps{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:24px; margin-top:28px; counter-reset:s}
+.step{border-top:3px solid var(--ink); padding-top:14px}
+.step b{font-family:var(--display); font-size:22px; display:block; margin-bottom:6px}
+.step b::before{counter-increment:s; content:counter(s) "  "; color:var(--signal)}
+.step p{margin:0; color:var(--muted)}
+.rates{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; margin-top:28px}
+.rate{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px; display:grid; gap:14px; align-content:start; min-width:0}
+.rate h3{font-size:24px}
+.rate .who{color:var(--muted); margin:0}
+.menu{display:grid; gap:0; margin:0; padding:0; list-style:none}
+.menu li{display:flex; align-items:baseline; gap:10px; padding-block:10px; border-bottom:1px dashed var(--line)}
+.menu li span:first-child{min-width:0}
+.menu .dots{flex:1; border-bottom:1px dotted var(--line); transform:translateY(-4px)}
+.menu .price{font-family:var(--display); font-weight:800; font-size:20px; white-space:nowrap; font-variant-numeric:tabular-nums}
+.menu small{display:block; color:var(--muted); font-size:13px}
+.inc{display:flex; flex-wrap:wrap; gap:8px}
+.inc span{font-size:13px; border:1px solid var(--line); border-radius:999px; padding:4px 10px; color:var(--muted)}
+.get{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:20px; margin-top:28px}
+.get div{min-width:0}
+.get b{display:block; font-family:var(--display); font-size:19px; margin-bottom:4px}
+.get p{margin:0; color:var(--muted); font-size:15px}
+.faq{display:grid; gap:0; margin-top:24px; max-width:760px}
+details{border-bottom:1px solid var(--line); padding-block:16px}
+summary{cursor:pointer; font-weight:600; font-size:18px}
+details p{color:var(--muted); margin:10px 0 0}
+.cta{background:var(--frame); color:#F4F2EE; border-radius:28px; padding:clamp(24px, 5vw, 56px); display:grid; gap:18px; margin-block:56px}
+.cta h2{color:#fff}
+.cta p{color:#C9CBD2; margin:0; max-width:60ch}
+.contact{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+.contact code{font:600 17px var(--body); background:#22252C; color:#fff; padding:12px 16px; border-radius:12px; user-select:all}
+.copy{background:#2E323B; color:#fff; border:0; border-radius:12px; padding:12px 16px; font:600 15px var(--body); cursor:pointer}
+footer{padding-block:24px 48px; color:var(--muted); font-size:13px; display:grid; gap:6px}
+@media (max-width:900px){.strip{grid-template-columns:repeat(2, minmax(0,1fr))} .get{grid-template-columns:repeat(2, minmax(0,1fr))}}
+@media (max-width:640px){.steps,.rates{grid-template-columns:1fr} .get{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><i aria-hidden="true"></i>Beam Reels</div>
+    <a class="btn ghost" href="#start">Free sample reel</a>
+  </header>
+
+  <div class="hero">
+    <span class="eyebrow">Short videos for local businesses, worldwide</span>
+    <h1>Reels that fill <em>tables, chairs and viewings.</em></h1>
+    <p>Send us the photos and clips already on your phone. We send back ready-to-post reels, captions and Google posts within 48 hours. No filming days, no agency fees, no contracts.</p>
+    <div class="ctas">
+      <a class="btn" href="#start">Get a free sample reel</a>
+      <a class="btn ghost" href="#prices">See prices</a>
+    </div>
+  </div>
+
+  <div class="strip" aria-label="Sample reels">
+    <figure class="phone" style="margin:0"><video src="reels/restaurant.mp4" poster="reels/restaurant.jpg" muted loop playsinline autoplay preload="metadata"></video>
+      <figcaption><span class="tag">Restaurant</span><button class="sound" type="button">Sound</button></figcaption></figure>
+    <figure class="phone" style="margin:0"><video src="reels/estate.mp4" poster="reels/estate.jpg" muted loop playsinline autoplay preload="metadata"></video>
+      <figcaption><span class="tag">Estate agent</span><button class="sound" type="button">Sound</button></figcaption></figure>
+    <figure class="phone" style="margin:0"><video src="reels/barber.mp4" poster="reels/barber.jpg" muted loop playsinline autoplay preload="metadata"></video>
+      <figcaption><span class="tag">Barber</span><button class="sound" type="button">Sound</button></figcaption></figure>
+    <figure class="phone" style="margin:0"><video src="reels/gym.mp4" poster="reels/gym.jpg" muted loop playsinline autoplay preload="metadata"></video>
+      <figcaption><span class="tag">Gym</span><button class="sound" type="button">Sound</button></figcaption></figure>
+  </div>
+  <p class="note">Sample reels for made-up businesses, built from free stock photos. Yours use your own photos, menu, prices and voice.</p>
+
+  <section>
+    <span class="eyebrow">How it works</span>
+    <h2>You run the business. We make it look busy online.</h2>
+    <div class="steps">
+      <div class="step"><b>Send</b><p>Email us 6 to 20 photos or short clips, plus this week's offer or new listing.</p></div>
+      <div class="step"><b>We edit</b><p>Each reel is cut to music, with your name, offer and a clear call to action, sized for Instagram, TikTok and Facebook.</p></div>
+      <div class="step"><b>You post</b><p>Within 48 hours you get the videos, captions with local hashtags and a Google Business post. Or we post for you on the Pro plans.</p></div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <span class="eyebrow">Prices, per sector</span>
+    <h2>One flat monthly price. Cancel any month.</h2>
+    <div class="rates">
+      <div class="rate">
+        <h3>Restaurants & cafés</h3>
+        <p class="who">Dishes, specials, brunch, events and the room on a busy night.</p>
+        <ul class="menu">
+          <li><span>Starter<small>8 reels, 4 Google posts</small></span><span class="dots"></span><span class="price">£149/mo</span></li>
+          <li><span>Pro<small>16 reels, stories, review replies, we post</small></span><span class="dots"></span><span class="price">£299/mo</span></li>
+        </ul>
+        <div class="inc"><span>Menu launches</span><span>Weekly offer</span><span>Delivery app clips</span></div>
+      </div>
+      <div class="rate">
+        <h3>Estate agents</h3>
+        <p class="who">A listing reel for every property: price, rooms, size and nearest station.</p>
+        <ul class="menu">
+          <li><span>Per listing<small>1 reel, caption and portal-ready text</small></span><span class="dots"></span><span class="price">£39</span></li>
+          <li><span>Branch<small>Up to 12 listings, plus 2 area guides</small></span><span class="dots"></span><span class="price">£249/mo</span></li>
+        </ul>
+        <div class="inc"><span>Just listed</span><span>Sold</span><span>Area guides</span></div>
+      </div>
+      <div class="rate">
+        <h3>Barbers & salons</h3>
+        <p class="who">Fresh cuts, transformations, walk-in days and team spotlights.</p>
+        <ul class="menu">
+          <li><span>Starter<small>8 reels, 4 Google posts</small></span><span class="dots"></span><span class="price">£129/mo</span></li>
+          <li><span>Pro<small>16 reels, stories, review replies, we post</small></span><span class="dots"></span><span class="price">£249/mo</span></li>
+        </ul>
+        <div class="inc"><span>Before and after</span><span>Price list</span><span>Booking link</span></div>
+      </div>
+      <div class="rate">
+        <h3>Gyms & personal trainers</h3>
+        <p class="who">Classes, coaches, member wins and the free first session.</p>
+        <ul class="menu">
+          <li><span>Starter<small>8 reels, 4 Google posts</small></span><span class="dots"></span><span class="price">£149/mo</span></li>
+          <li><span>Pro<small>16 reels, stories, offer campaigns, we post</small></span><span class="dots"></span><span class="price">£299/mo</span></li>
+        </ul>
+        <div class="inc"><span>Class timetable</span><span>Transformations</span><span>January push</span></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">Prices exclude VAT if registered. First reel free, no card needed.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">Every month</span>
+    <h2>What lands in your inbox</h2>
+    <div class="get">
+      <div><b>Vertical reels</b><p>15 to 20 seconds, cut on the beat, your branding and call to action at the end.</p></div>
+      <div><b>Captions</b><p>Written for Instagram, TikTok and Facebook, with London and neighbourhood hashtags.</p></div>
+      <div><b>Google posts</b><p>Short updates for your Google Business Profile, so you show up fresh in Maps.</p></div>
+      <div><b>Original music</b><p>Made for each reel, so no copyright strikes or muted videos.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Questions</span>
+    <h2>Before you ask</h2>
+    <div class="faq">
+      <details><summary>Do I need to film anything special?</summary><p>No. Phone photos and short clips are enough. We pick the best ones, fix the colour and crop them for vertical video.</p></details>
+      <details><summary>Who owns the videos?</summary><p>You do. Use them anywhere, including ads, your website and delivery apps.</p></details>
+      <details><summary>Is there a contract?</summary><p>No. Plans run month to month and you can cancel before your next month starts.</p></details>
+      <details><summary>Can you post for me?</summary><p>Yes, on the Pro plans. You approve each week's reels first.</p></details>
+      <details><summary>How fast is it?</summary><p>48 hours from receiving your photos, often the same day.</p></details>
+    </div>
+  </section>
+
+  <div class="cta" id="start">
+    <span class="eyebrow" style="color:#9EA2AD">Free sample</span>
+    <h2>Send 6 photos. Get your first reel free.</h2>
+    <p>Email us your business name, area and 6 photos or clips. We'll send back a finished reel within 48 hours. If you like it, pick a plan. If not, keep the reel anyway.</p>
+    <div class="contact">
+      <code id="mail">hello@beamreels.com</code>
+      <button class="copy" type="button" data-copy="mail">Copy email</button>
+    </div>
+  </div>
+
+  <footer>
+    <span>Beam Reels · based in London, working worldwide · hello@beamreels.com</span>
+    <span>Sample businesses (Ember & Fig, Halden & Co, Blade & Brick, Forge Strength Club) are made up. Photos from Unsplash under the Unsplash licence.</span>
+  </footer>
+</div>
+
+<script>
+document.querySelectorAll('.sound').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var v = b.closest('.phone').querySelector('video');
+    document.querySelectorAll('.phone video').forEach(function (o) { if (o !== v) o.muted = true; });
+    document.querySelectorAll('.sound').forEach(function (o) { if (o !== b) o.textContent = 'Sound'; });
+    v.muted = !v.muted; b.textContent = v.muted ? 'Sound' : 'Mute';
+    if (!v.muted) { v.currentTime = 0; v.play().catch(function () {}); }
+  });
+});
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var el = document.getElementById(b.dataset.copy), txt = el.textContent.replace(/^WhatsApp\s+/, '');
+    var done = function () { var t = b.textContent; b.textContent = 'Copied'; setTimeout(function () { b.textContent = t; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { select(el); });
+    else select(el);
+  });
+});
+function select(el) { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+</script>
+</body>
+</html>
