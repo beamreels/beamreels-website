@@ -34,3 +34,16 @@
     });
   });
 })();
+
+// count up the Instagram followers once the banner is on screen
+(function () {
+  var el = document.querySelector('.sb-count'); if (!el) return;
+  var to = +el.dataset.to, fmt = function (n) { return n >= 1000 ? Math.round(n / 1000) + 'K' : String(n); };
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return; io.disconnect();
+    var t0 = performance.now(), d = 1400;
+    (function step(t) { var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); })(t0);
+  }, { threshold: .6 });
+  io.observe(el);
+})();

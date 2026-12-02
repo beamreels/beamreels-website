@@ -109,3 +109,30 @@ footer .tile span{color:var(--ink); font-weight:700; font-size:14px}
 footer .tile small{color:var(--muted); font-size:12px; overflow-wrap:anywhere}
 footer .tile:hover{border-color:var(--signal); transform:translateY(-1px)}
 footer .tile:hover span{color:var(--signal)}
+/* social banner under the home hero */
+.sb{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,2fr); gap:12px; margin-top:4px}
+.sb a{text-decoration:none; color:var(--ink)}
+.sb-ig,.sb-tile{display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease}
+.sb-ig{position:relative; border:1.5px solid transparent; background:linear-gradient(var(--card),var(--card)) padding-box, linear-gradient(120deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4) border-box}
+.sb-ico{flex:none; width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--paper); transition:background .2s ease}
+.sb-ico svg{width:20px; height:20px; fill:var(--ink); transition:fill .2s ease}
+.sb-ig .sb-ico{background:linear-gradient(135deg,#F58529,#DD2A7B 50%,#8134AF)}
+.sb-ig .sb-ico svg{fill:#fff}
+.sb-txt{display:grid; min-width:0; line-height:1.25}
+.sb-txt b{font-weight:700; font-size:15px; white-space:nowrap}
+.sb-txt small{color:var(--muted); font-size:12.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.sb-ig .sb-txt b{font-family:var(--display); font-size:19px; letter-spacing:-.01em}
+.sb-follow{margin-left:auto; flex:none; font-size:13px; font-weight:700; padding:7px 14px; border-radius:999px; background:var(--ink); color:var(--paper); transition:background .2s ease}
+.sb-rest{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+.sb-tile{padding:14px 12px; gap:10px}
+.sb-arrow{margin-left:auto; color:var(--muted); transition:transform .2s ease, color .2s ease}
+.sb-ig:hover,.sb-tile:hover,.sb a:focus-visible{transform:translateY(-3px); box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}
+.sb-ig:hover .sb-follow{background:#DD2A7B; color:#fff}
+.sb-tile:hover .sb-arrow{transform:translate(2px,-2px); color:var(--ink)}
+.sb-tiktok:hover .sb-ico{background:#000} .sb-tiktok:hover .sb-ico svg{fill:#fff; filter:drop-shadow(1.5px 1px 0 #FE2C55) drop-shadow(-1.5px -1px 0 #25F4EE)}
+.sb-youtube:hover .sb-ico{background:#FF0000} .sb-youtube:hover .sb-ico svg{fill:#fff}
+.sb-x:hover .sb-ico{background:var(--ink)} .sb-x:hover .sb-ico svg{fill:var(--paper)}
+.sb-tile:hover{border-color:var(--ink)}
+@media (max-width:860px){.sb{grid-template-columns:1fr}}
+@media (max-width:520px){.sb-rest{grid-template-columns:1fr} .sb-tile{padding:12px 14px}}
+@media (prefers-reduced-motion: reduce){.sb *, .sb a{transition:none} .sb a:hover{transform:none}}
