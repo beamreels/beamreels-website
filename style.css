@@ -97,3 +97,15 @@ footer nav a{color:var(--muted)}
 @media (max-width:900px){.sectors.three{grid-template-columns:repeat(2, minmax(0,1fr))}}
 @media (max-width:640px){.sectors.three{grid-template-columns:1fr}}
 .hero h1,section h2{overflow-wrap:anywhere}
+.post h2{font-size:clamp(24px,3.4vw,32px); line-height:1.1; margin-top:34px; max-width:none; font-weight:800}
+.post p,.post li{font-size:17px}
+.post ul.ticks b{color:var(--ink)}
+section .sectors.three .sector b{line-height:1.2}
+footer .connect{border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding-block:20px; margin-block:8px}
+footer .connect h2{font-size:15px; margin:0 0 12px; color:var(--ink); letter-spacing:.01em}
+footer .connect-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px}
+footer .tile{display:flex; flex-direction:column; gap:2px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; text-decoration:none; transition:border-color .15s, transform .15s}
+footer .tile span{color:var(--ink); font-weight:700; font-size:14px}
+footer .tile small{color:var(--muted); font-size:12px; overflow-wrap:anywhere}
+footer .tile:hover{border-color:var(--signal); transform:translateY(-1px)}
+footer .tile:hover span{color:var(--signal)}
