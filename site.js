@@ -35,15 +35,17 @@
   });
 })();
 
-// count up the Instagram followers once the banner is on screen
+// count up the follower numbers once the banner is on screen
 (function () {
-  var el = document.querySelector('.sb-count'); if (!el) return;
-  var to = +el.dataset.to, fmt = function (n) { return n >= 1000 ? Math.round(n / 1000) + 'K' : String(n); };
+  var els = document.querySelectorAll('.sb-count'); if (!els.length) return;
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var fmt = function (n, plus) { return (n >= 1000 ? Math.round(n / 1000) + 'K' : String(Math.round(n))) + (plus ? '+' : ''); };
   var io = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return; io.disconnect();
     var t0 = performance.now(), d = 1400;
-    (function step(t) { var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); })(t0);
+    (function step(t) { var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3);
+      els.forEach(function (el) { el.textContent = fmt(+el.dataset.to * e, k === 1 && el.dataset.plus); });
+      if (k < 1) requestAnimationFrame(step); })(t0);
   }, { threshold: .6 });
-  io.observe(el);
+  io.observe(els[0]);
 })();
