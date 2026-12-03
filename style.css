@@ -176,3 +176,5 @@ footer .tile:hover span{color:var(--signal)}
 .legal{max-width:760px; padding-block:24px 40px}
 .legal h1{font-size:clamp(30px,4.6vw,48px)} .legal h2{font-size:20px; margin-top:32px}
 .legal p,.legal li{color:var(--muted); line-height:1.7} .legal .upd{font-size:13px}
+.menu li .buy{flex:none; margin-left:12px; text-decoration:none; font:700 13px var(--body); padding:7px 14px; border-radius:999px; background:var(--hot); color:#fff}
+.menu li .buy:hover{filter:brightness(1.08)}

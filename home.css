@@ -31,7 +31,7 @@ h1,h2,h3{font-family:var(--display); margin:0; text-wrap:balance; letter-spacing
 .nav nav a{text-decoration:none}
 @media (max-width:820px){.nav nav{display:none}}
 
-.hero{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:40px; align-items:center; padding-block:28px 56px}
+.hero{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:40px; align-items:start; padding-block:20px 28px}
 @media (max-width:900px){.hero{grid-template-columns:1fr; gap:28px}}
 .live{display:inline-flex; align-items:center; gap:10px; padding:7px 14px 7px 8px; border-radius:999px; background:var(--surface); border:1px solid var(--line); font-size:13.5px; font-weight:600}
 .live .av{display:flex}
@@ -54,28 +54,28 @@ h1,h2,h3{font-family:var(--display); margin:0; text-wrap:balance; letter-spacing
 .chip.ig .ico svg,.chip.fb .ico svg{width:24px; height:24px}
 .chip.ig b,.chip.fb b{font-size:26px}
 .chip.ig small,.chip.fb small{font-size:13px}
-.proof{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); max-width:560px}
-.chip.ig,.chip.fb{grid-column:span 3}
-.chip.mini{grid-column:span 2; justify-content:center; padding:10px 12px; border-radius:16px; font:600 14px var(--body)}
+.proof{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1.6fr) repeat(3,minmax(0,1fr)); margin:0 0 44px; gap:12px}
+.chip.mini{ justify-content:center; padding:10px 12px; border-radius:16px; font:600 14px var(--body)}
 .chip.mini .ico{width:32px; height:32px}
+@media (max-width:900px){.proof{grid-template-columns:repeat(6,minmax(0,1fr))} .chip.ig,.chip.fb{grid-column:span 3} .chip.mini{grid-column:span 2}}
 @media (max-width:480px){.chip.ig,.chip.fb{grid-column:1/-1}}
 .chip.mini{padding:10px} .chip.mini .ico{background:var(--surface-2)} .chip.mini .ico svg{fill:var(--fg)}
 
-.fan{position:relative; height:560px; max-width:100%}
+.fan{position:relative; height:500px; max-width:100%}
 .phone{position:absolute; width:230px; aspect-ratio:9/16; border-radius:30px; background:#000; border:3px solid #2C2F38; overflow:hidden; box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 .phone video{width:100%; height:100%; object-fit:cover; display:block}
 .phone .tag{position:absolute; left:12px; bottom:12px; background:rgba(255,255,255,.92); color:#111; font:700 12px var(--body); padding:6px 10px; border-radius:999px}
-.p1{left:50%; top:20px; transform:translateX(-50%); z-index:3; width:260px}
-.p2{left:4%; top:80px; transform:rotate(-8deg); z-index:2}
-.p3{right:4%; top:80px; transform:rotate(8deg); z-index:2}
+.p1{left:50%; top:0; transform:translateX(-50%); z-index:3; width:260px}
+.p2{left:4%; top:46px; transform:rotate(-8deg); z-index:2}
+.p3{right:4%; top:46px; transform:rotate(8deg); z-index:2}
 .sticker{position:absolute; z-index:4; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:10px 14px; font-weight:700; font-size:14px; box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
-.st1{left:0; bottom:70px} .st2{right:0; top:30px} .st1 span,.st2 span{color:var(--red)}
+.st1{left:0; bottom:40px} .st2{right:0; top:16px} .st1 span,.st2 span{color:var(--red)}
 @media (prefers-reduced-motion: no-preference){.sticker{animation:bob 4s ease-in-out infinite} .st2{animation-delay:-2s} @keyframes bob{50%{transform:translateY(-8px)}}}
 @media (max-width:900px){.fan{height:470px} .phone{width:180px} .p1{width:210px}}
 @media (max-width:480px){.fan{height:400px} .phone{width:150px; border-radius:22px} .p1{width:180px} .p2{left:0} .p3{right:0}}
 
-.marquee{overflow:hidden; border-block:1px solid var(--line); background:var(--surface); padding-block:16px}
-.marquee .track{display:flex; gap:40px; width:max-content; font:700 clamp(18px,2.4vw,26px) var(--display); white-space:nowrap}
+.marquee{overflow:hidden; border-block:1px solid var(--line); background:var(--surface); padding-block:9px}
+.marquee .track{display:flex; gap:40px; width:max-content; font:700 clamp(18px,2.4vw,26px)/1.15 var(--display); white-space:nowrap}
 .marquee .track span:nth-child(even){color:transparent; -webkit-text-stroke:1.2px var(--muted)}
 @media (prefers-reduced-motion: no-preference){.marquee .track{animation:slide 38s linear infinite} @keyframes slide{to{transform:translateX(-50%)}}}
 
@@ -181,3 +181,8 @@ footer{color:var(--muted); font-size:14px; padding-block:48px 28px; border-top:1
 .nav nav a:hover,.nav nav a[aria-current="page"]{color:var(--fg)}
 @media (max-width:900px){.nav nav{display:none}}
 code.mail{font:700 18px var(--body); background:none; user-select:all}
+.plan-row{grid-template-areas:'name amt' 'desc desc' 'buy buy'}
+.plan-row .buy{grid-area:buy; margin-top:6px; display:block; text-align:center; text-decoration:none; font:700 14px var(--body); padding:10px 14px; border-radius:999px; border:1.5px solid var(--line); color:var(--fg); transition:border-color .2s ease, transform .2s ease}
+.plan-row .buy:hover{border-color:var(--red); transform:translateY(-1px)}
+.plan-row .buy-hot{background:var(--hot); border-color:transparent; color:#fff; box-shadow:0 8px 22px -12px rgba(255,74,51,.8)}
+.pop{white-space:nowrap}
