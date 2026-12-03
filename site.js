@@ -53,7 +53,7 @@
 // sample reels row: arrow buttons and keyboard
 (function () {
   var r = document.getElementById('reels'); if (!r) return;
-  var step = function (d) { var c = r.querySelector('.reel'); r.scrollBy({ left: d * (c.offsetWidth + 16), behavior: 'smooth' }); };
+  var step = function (d) { var c = r.querySelector('.rcard'); r.scrollBy({ left: d * (c.offsetWidth + 16), behavior: 'smooth' }); };
   var p = document.getElementById('prev'), n = document.getElementById('next');
   if (p) p.addEventListener('click', function () { step(-1); }); if (n) n.addEventListener('click', function () { step(1); });
   r.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } });
