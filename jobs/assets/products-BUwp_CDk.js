@@ -1,1 +1,0 @@
-var e={id_check:{name:`ID verification`,amount:300,currency:`usd`,atLaunch:!0},resume_30:{name:`Job Seeker Pro, 30 days`,amount:499,currency:`gbp`,atLaunch:!1},featured_7:{name:`Sponsored job, 7 days`,amount:999,currency:`gbp`,atLaunch:!1},featured_30:{name:`Sponsored job, 30 days`,amount:2999,currency:`gbp`,atLaunch:!1}};export{e as t};
