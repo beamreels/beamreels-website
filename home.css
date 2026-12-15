@@ -215,12 +215,36 @@ code.mail{font:700 18px var(--body); background:none; user-select:all}
 }
 @media (max-width:640px){.rcard{flex:0 0 64%}}
 
-.hirebar{padding-block:64px 8px}
-.hb-card{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:28px; align-items:center; padding:36px 32px; border-radius:32px; border:1px solid var(--line); background:var(--surface); position:relative; overflow:hidden}
-.hb-card::before{content:""; position:absolute; width:380px; height:380px; border-radius:50%; background:radial-gradient(circle,rgba(255,122,47,.22),transparent 65%); right:-120px; top:-140px; pointer-events:none}
-.hb-card > *{position:relative}
-.hb-card h2{font-size:clamp(24px,3.4vw,38px); max-width:18ch}
-.hb-card p{color:var(--muted); max-width:52ch; margin:14px 0 20px}
-.hb-list{list-style:none; margin:0; padding:0; display:grid; gap:10px}
-.hb-list li{padding:13px 16px; border-radius:16px; border:1px solid var(--line); background:var(--bg,transparent); font-size:15px}
-@media (max-width:860px){.hb-card{grid-template-columns:1fr; padding:28px 22px}}
+.hirebar{padding-block:72px 8px}
+.hb-card{position:relative; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:24px; align-items:center; padding:48px 44px; border-radius:36px; overflow:hidden; color:#F4F2EE;
+  background:radial-gradient(120% 140% at 100% 0%,rgba(255,74,51,.28),transparent 55%),radial-gradient(90% 90% at 0% 100%,rgba(255,61,139,.16),transparent 60%),#0D0E12; border:1px solid rgba(255,255,255,.1); box-shadow:0 40px 80px -40px rgba(255,74,51,.55)}
+.hb-pill{display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px; font:700 12px var(--body); letter-spacing:.1em; text-transform:uppercase; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); color:#F4F2EE}
+.hb-pill i{width:8px; height:8px; border-radius:50%; background:#3DDC97; box-shadow:0 0 0 0 rgba(61,220,151,.7); animation:hbping 2s infinite}
+.hb-copy h2{font-size:clamp(32px,4.6vw,58px); line-height:1.02; margin:18px 0 0; max-width:12ch; color:#F4F2EE}
+.hb-copy p{color:#B9BDC9; font-size:clamp(16px,1.6vw,18px); line-height:1.6; max-width:50ch; margin:18px 0 26px}
+.hb-copy .btn-ghost{color:#F4F2EE; border-color:rgba(255,255,255,.28)} .hb-copy .btn-ghost:hover{border-color:#fff}
+.hb-trust{list-style:none; margin:26px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px 18px; font-size:13.5px; color:#B9BDC9}
+.hb-trust li::before{content:""; display:inline-block; width:12px; height:7px; border-left:2.5px solid #3DDC97; border-bottom:2.5px solid #3DDC97; transform:rotate(-45deg) translateY(-3px); margin-right:8px}
+.hb-visual{position:relative; justify-self:center; width:100%; max-width:460px; aspect-ratio:1}
+.hb-orb{position:absolute; inset:0}
+.hb-orb::before{content:""; position:absolute; left:11.35%; top:11.35%; width:77.3%; height:77.3%; border-radius:50%; box-shadow:0 0 90px 12px rgba(255,74,51,.42), 0 0 0 1px rgba(255,255,255,.06)}
+.hb-globe{position:absolute; inset:0; width:100%; height:100%; display:block}
+.mk{position:absolute; width:9px; height:9px; margin:-4.5px 0 0 -4.5px; border-radius:50%; background:var(--c)}
+.mk::after{content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--c); animation:hbring 2.6s ease-out infinite}
+.m1::after{animation-delay:.4s}.m2::after{animation-delay:.9s}.m3::after{animation-delay:1.3s}.m4::after{animation-delay:1.8s}.m5::after{animation-delay:2.2s}
+.hb-chip{position:absolute; padding:9px 14px; border-radius:999px; font:600 13.5px var(--body); color:#F4F2EE; background:rgba(22,24,30,.88); border:1px solid rgba(255,255,255,.16); backdrop-filter:blur(6px); box-shadow:0 12px 30px -12px rgba(0,0,0,.7); white-space:nowrap; animation:hbfloat 6s ease-in-out infinite}
+.c1{left:-2%; top:14%}.c2{right:-2%; top:26%; animation-delay:-2s}.c3{left:2%; bottom:20%; animation-delay:-4s}.c4{right:0; bottom:10%; animation-delay:-1s}.c5{left:34%; top:-2%; animation-delay:-3s}
+@keyframes hbring{0%{transform:scale(1); opacity:.9}100%{transform:scale(4.2); opacity:0}}
+@keyframes hbfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes hbping{70%{box-shadow:0 0 0 9px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+@media (prefers-reduced-motion:reduce){.mk::after,.hb-chip,.hb-pill i{animation:none}}
+@media (max-width:900px){.hb-card{grid-template-columns:1fr; padding:32px 22px; gap:8px} .hb-copy h2{max-width:14ch} .hb-visual{max-width:380px} .c1{left:0}.c2{right:0}.c4{right:2%}}
+/* Beam Hire promotion */
+.hire-bar{display:flex; justify-content:center; align-items:center; gap:10px; padding:9px 16px; text-align:center; font:600 13.5px var(--body); text-decoration:none; color:#fff; background:linear-gradient(100deg,#FF4A33 0%,#FF7A2F 45%,#FF3D8B 100%)}
+.hire-bar b{background:rgba(0,0,0,.28); padding:2px 8px; border-radius:999px; font-size:11px; letter-spacing:.08em; text-transform:uppercase}
+.hire-bar:hover{filter:brightness(1.06)}
+.hire-note{display:grid; grid-template-columns:minmax(0,1.5fr) auto; gap:24px; align-items:center; margin-block:40px 8px; padding:28px; border-radius:24px; border:1px solid var(--line); background:var(--card, var(--surface))}
+.hire-note h2{font-size:clamp(20px,2.6vw,28px); margin:8px 0 0; max-width:none}
+.hire-note p{color:var(--muted); margin:10px 0 0; max-width:60ch}
+.hire-note .hn-cta{display:flex; gap:10px; flex-wrap:wrap}
+@media (max-width:760px){.hire-note{grid-template-columns:1fr; padding:22px}}

@@ -214,3 +214,13 @@ footer .tile:hover span{color:var(--signal)}
   .lg-hero{padding:28px 20px 22px} .lg-sec{padding:22px 20px}
 }
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+
+/* Beam Hire promotion */
+.hire-bar{display:flex; justify-content:center; align-items:center; gap:10px; padding:9px 16px; text-align:center; font:600 13.5px var(--body); text-decoration:none; color:#fff; background:linear-gradient(100deg,#FF4A33 0%,#FF7A2F 45%,#FF3D8B 100%)}
+.hire-bar b{background:rgba(0,0,0,.28); padding:2px 8px; border-radius:999px; font-size:11px; letter-spacing:.08em; text-transform:uppercase}
+.hire-bar:hover{filter:brightness(1.06)}
+.hire-note{display:grid; grid-template-columns:minmax(0,1.5fr) auto; gap:24px; align-items:center; margin-block:40px 8px; padding:28px; border-radius:24px; border:1px solid var(--line); background:var(--card, var(--surface))}
+.hire-note h2{font-size:clamp(20px,2.6vw,28px); margin:8px 0 0; max-width:none}
+.hire-note p{color:var(--muted); margin:10px 0 0; max-width:60ch}
+.hire-note .hn-cta{display:flex; gap:10px; flex-wrap:wrap}
+@media (max-width:760px){.hire-note{grid-template-columns:1fr; padding:22px}}
