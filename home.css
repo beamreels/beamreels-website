@@ -214,3 +214,13 @@ code.mail{font:700 18px var(--body); background:none; user-select:all}
   .reels-nav{display:flex}
 }
 @media (max-width:640px){.rcard{flex:0 0 64%}}
+
+.hirebar{padding-block:64px 8px}
+.hb-card{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:28px; align-items:center; padding:36px 32px; border-radius:32px; border:1px solid var(--line); background:var(--surface); position:relative; overflow:hidden}
+.hb-card::before{content:""; position:absolute; width:380px; height:380px; border-radius:50%; background:radial-gradient(circle,rgba(255,122,47,.22),transparent 65%); right:-120px; top:-140px; pointer-events:none}
+.hb-card > *{position:relative}
+.hb-card h2{font-size:clamp(24px,3.4vw,38px); max-width:18ch}
+.hb-card p{color:var(--muted); max-width:52ch; margin:14px 0 20px}
+.hb-list{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.hb-list li{padding:13px 16px; border-radius:16px; border:1px solid var(--line); background:var(--bg,transparent); font-size:15px}
+@media (max-width:860px){.hb-card{grid-template-columns:1fr; padding:28px 22px}}

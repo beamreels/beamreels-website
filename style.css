@@ -178,3 +178,39 @@ footer .tile:hover span{color:var(--signal)}
 .legal p,.legal li{color:var(--muted); line-height:1.7} .legal .upd{font-size:13px}
 .menu li .buy{flex:none; margin-left:12px; text-decoration:none; font:700 13px var(--body); padding:7px 14px; border-radius:999px; background:var(--hot); color:#fff}
 .menu li .buy:hover{filter:brightness(1.08)}
+
+/* Legal pages: terms, privacy, cookies */
+.lg{padding-block:8px 48px}
+.lg-hero{position:relative; padding:40px 28px 28px; margin-block:12px 28px; border:1px solid var(--line); border-radius:28px; background:var(--card); overflow:hidden}
+.lg-hero::before{content:""; position:absolute; inset:-40% -10% auto auto; width:420px; height:420px; border-radius:50%; background:radial-gradient(circle,rgba(255,74,51,.22),transparent 65%); pointer-events:none}
+.lg-hero > *{position:relative}
+.lg-hero h1{font-size:clamp(32px,5vw,56px); line-height:1.05; margin-top:10px}
+.lg-intro{color:var(--muted); font-size:clamp(16px,1.8vw,19px); max-width:62ch; margin:16px 0 0}
+.lg-upd{font-size:13px; color:var(--muted); margin:14px 0 0}
+.lg-short{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:26px}
+.lg-short div{display:grid; gap:4px; padding:16px 18px; border-radius:18px; border:1px solid var(--line); background:var(--paper)}
+.lg-short b{font:700 14px var(--body); color:var(--ink)} .lg-short span{font-size:14px; color:var(--muted); line-height:1.5}
+.lg-grid{display:grid; grid-template-columns:230px minmax(0,1fr); gap:32px; align-items:start}
+.lg-toc{position:sticky; top:20px; display:grid; gap:2px; font-size:14px}
+.lg-toc b{font:700 12px var(--body); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:8px}
+.lg-toc a{text-decoration:none; color:var(--muted); padding:7px 12px; border-radius:10px; border-left:2px solid var(--line)}
+.lg-toc a:hover,.lg-toc a:focus-visible{color:var(--ink); border-left-color:var(--signal); background:var(--card)}
+.lg-body{display:grid; gap:16px; min-width:0}
+.lg-sec{scroll-margin-top:20px; padding:26px 28px; border:1px solid var(--line); border-radius:24px; background:var(--card)}
+.lg-sec h2{display:flex; align-items:center; gap:12px; font-size:clamp(19px,2.2vw,24px); line-height:1.2}
+.lg-sec h2 span{flex:none; width:32px; height:32px; border-radius:10px; display:grid; place-items:center; background:var(--hot); color:#fff; font:700 14px var(--body)}
+.lg-sec h3{font:700 15px var(--body); letter-spacing:0; margin:20px 0 4px; color:var(--ink)}
+.lg-sec p,.lg-sec li{color:var(--muted); line-height:1.7; margin:10px 0 0}
+.lg-sec ul{margin:8px 0 0; padding-left:20px; display:grid; gap:2px}
+.lg-sec li::marker{color:var(--signal)}
+.lg-sec strong{color:var(--ink)} .lg-sec a,.lg-foot a{color:var(--ink); text-decoration-color:var(--signal); text-underline-offset:3px}
+.lg-foot{color:var(--muted); font-size:14px; padding:4px 6px 0}
+@media (max-width:900px){
+  .lg-grid{grid-template-columns:1fr; gap:16px}
+  .lg-toc{position:static; display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; scrollbar-width:none}
+  .lg-toc::-webkit-scrollbar{display:none}
+  .lg-toc b{display:none}
+  .lg-toc a{flex:none; border:1px solid var(--line); border-radius:999px; background:var(--card); padding:8px 14px}
+  .lg-hero{padding:28px 20px 22px} .lg-sec{padding:22px 20px}
+}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}

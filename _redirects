@@ -1,0 +1,2 @@
+# Beam Hire profile links are opened by the app, so they must load the app, not the Beam Reels 404 page.
+/hire/people/*  /hire/404.html  200
