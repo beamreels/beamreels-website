@@ -1,8 +1,2 @@
 # Beam Hire profile links are opened by the app, so they must load the app, not the Beam Reels 404 page.
 /hire/people/*  /hire/404.html  200
-
-# Beam Hire shares one set of legal pages with Beam Reels.
-/hire/terms     /terms/    301
-/hire/terms/    /terms/    301
-/hire/privacy   /privacy/  301
-/hire/privacy/  /privacy/  301
